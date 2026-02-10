@@ -6,12 +6,17 @@ function tColorOptions(options)
 
   local optionStr = ""
   local prepend = false
-  for k, v in pairs(options) do
-    if (prepend) then 
+  local keyArray = {}
+  for key in pairs(options) do
+    table.insert(keyArray, key)
+  end
+  table.sort(keyArray)
+  for i, k in ipairs(keyArray) do
+    if (prepend) then
       optionStr = optionStr .. ', '
     end
-    if v ~= "" then
-      optionStr = optionStr .. k .. '=' .. v
+    if options[k] ~= "" then
+      optionStr = optionStr .. k .. '=' .. options[k]
     else
       optionStr = optionStr .. k
     end
